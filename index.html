@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>overlap · find a meeting time across time zones</title>
+  <meta name="description" content="See everyone's working hours side by side, find the times that work for the whole team, and send a calendar invite. Handles daylight saving correctly.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>overlap</h1>
+    <p>Find a meeting time that works across time zones. Daylight saving is handled for any date you pick.</p>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <label>Date <input id="date" type="date"></label>
+      <label>Length
+        <select id="minutes">
+          <option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option>
+          <option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option>
+        </select>
+      </label>
+      <form id="add" class="add" autocomplete="off">
+        <label>Add a city or time zone
+          <input id="city" list="city-options" placeholder="e.g. Berlin, Mumbai, Austin…" required>
+        </label>
+        <datalist id="city-options"></datalist>
+        <button type="submit">Add</button>
+      </form>
+      <button id="share" class="ghost" type="button">Copy link</button>
+    </section>
+    <p id="add-error" class="error" role="alert"></p>
+
+    <section id="best" class="best" aria-live="polite"></section>
+
+    <div class="grid-wrap">
+      <table id="grid" class="grid"></table>
+    </div>
+    <p class="legend"><i class="work"></i>working hours <i class="awake"></i>awake (07–22) <i class="sleep"></i>night · click any hour to plan it</p>
+
+    <section id="detail" class="detail" hidden></section>
+  </main>
+
+  <footer>Everything stays in your browser. The link is the whole plan, so share it with your team.</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
